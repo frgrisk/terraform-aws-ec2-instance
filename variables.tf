@@ -96,3 +96,15 @@ variable "region" {
   type        = string
   default     = null
 }
+
+variable "spot" {
+  description = "Launch the instance as a persistent spot instance that stops on interruption"
+  type        = bool
+  default     = false
+}
+
+variable "disable_api_termination" {
+  description = "Enable termination protection on the instance. Always off for spot instances, which AWS does not allow it on"
+  type        = bool
+  default     = true
+}
