@@ -53,7 +53,18 @@ resource "aws_instance" "instance" {
 
   key_name = var.key_name
 
-  disable_api_termination = true
+  disable_api_termination = var.spot ? false : var.disable_api_termination
+
+  dynamic "instance_market_options" {
+    for_each = var.spot ? [1] : []
+    content {
+      market_type = "spot"
+      spot_options {
+        spot_instance_type             = "persistent"
+        instance_interruption_behavior = "stop"
+      }
+    }
+  }
 
   ebs_optimized = true
 
